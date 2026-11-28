@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d20">
+<title>Маленький сюрприз ✨</title>
+<style>
+:root{--gold:#f5d995;--cream:#fff8eb;--muted:#c5cde0}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cream);background:radial-gradient(ellipse at 50% 18%,#273d6b 0%,#121b37 43%,#070a16 100%);overscroll-behavior:none}
+button,input{font:inherit}
+#sky,#effects{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff3c9;animation:twinkle 2.5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
+.app{position:relative;z-index:1;height:100%;height:100dvh;width:100%;max-width:720px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
+.progress{height:3px;background:#ffffff20;border-radius:10px;margin:14px 2px 0;overflow:hidden;flex-shrink:0}
+#bar{height:100%;width:20%;background:linear-gradient(90deg,#d7b46b,#fff0bd);transition:width .3s;border-radius:10px}
+.stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center}
+.screen{width:100%;max-height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:auto;scrollbar-width:thin;animation:appear .4s ease both;padding:14px 2px}
+.screen.active{display:flex}
+@keyframes appear{from{opacity:0;transform:scale(.985) translateY(8px)}to{opacity:1;transform:none}}
+.moon{width:clamp(72px,19vw,112px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff9df,#efd69a 42%,#b48a62 80%);box-shadow:0 0 36px #f6d99555,0 0 100px #9cbaff20;margin-bottom:clamp(16px,3vh,28px);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#d4def3;margin:0 0 12px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.12;margin:0;color:var(--cream)}
+h1{font-size:clamp(2.2rem,9vw,4.5rem)}
+h2{font-size:clamp(1.9rem,7.2vw,3.3rem);color:var(--gold)}
+h1 em{color:var(--gold);font-weight:400}
+p{font-size:clamp(.94rem,3.6vw,1.08rem);line-height:1.65;color:var(--muted);max-width:520px;margin:15px auto 0}
+.btn{border:1px solid #f6d99599;border-radius:999px;padding:12px 20px;background:linear-gradient(135deg,#f9e6b7,#dfb96e);color:#1a2340;font-weight:750;cursor:pointer;box-shadow:0 8px 30px #0003;min-height:46px}
+.btn.secondary{background:#ffffff0b;color:var(--cream);border-color:#ffffff40;box-shadow:none}
+.btn:disabled{opacity:.35}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:clamp(18px,4vh,28px);width:100%}
+.big-icon{font-size:clamp(3.2rem,14vw,5.6rem);margin-bottom:10px;filter:drop-shadow(0 0 22px #f6d99533)}
+.ornament{color:var(--gold);letter-spacing:.4em;margin:15px 0}
+.cards{display:flex;gap:9px;width:100%;max-width:510px;margin-top:20px}
+.card{flex:1;min-width:0;border:1px solid #ffffff20;background:#ffffff0b;border-radius:15px;padding:12px 5px;color:#e7eafa;font-size:.8rem}
+.card b{display:block;font-size:1.5rem;margin-bottom:5px}
+.letter{border:1px solid #ffffff24;background:#ffffff0b;border-radius:22px;padding:clamp(16px,4vw,26px);width:100%;max-width:560px}
+.field{display:block;text-align:left;width:100%;max-width:420px;margin:18px auto 0;color:#d5def2;font-size:.86rem}
+.field input{display:block;width:100%;margin-top:7px;border:1px solid #ffffff45;background:#091128aa;color:white;border-radius:12px;padding:12px 14px;outline:none}
+.field input:focus{border-color:var(--gold)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0 max(13px,env(safe-area-inset-bottom));flex-shrink:0}
+.nav button{min-width:94px}
+.nav-note{font-size:.75rem;color:#aebbd6;text-align:center}
+#effects span{position:absolute;top:-30px;animation:fall 3s ease-in forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg);opacity:0}}
+@media(max-height:650px){.moon{width:58px;margin-bottom:10px}.screen{padding:4px 0}p{margin-top:9px;line-height:1.48}.actions{margin-top:12px}.ornament{margin:8px 0}.nav{padding-top:4px}.big-icon{font-size:3rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div><div id="effects" aria-hidden="true"></div>
+<div class="app">
+<div class="progress" aria-label="Прогресс"><div id="bar"></div></div>
+<main class="stage" aria-live="polite">
+<section class="screen active" data-step="0">
+<div class="moon"></div><p class="eyebrow">маленький сюрприз для тебя</p>
+<h1>Есть кое-что <em>особенное…</em></h1>
+<p>Несколько тёплых слов, немного магии и маленькое поздравление именно для твоего дня ✨</p>
+<div class="actions"><button class="btn next">Открыть сюрприз →</button></div>
+</section>
+<section class="screen" data-step="1">
+<div class="big-icon">🎁</div><p class="eyebrow">маленький праздничный момент</p>
+<h2>Сегодня твой день!</h2>
+<p>Пусть на минутку всё вокруг замедлится — сегодня отличный повод улыбнуться, загадать желание и почувствовать, сколько хорошего впереди 💛</p>
+<div class="ornament">✦ ✧ ✦</div><div class="actions"><button class="btn next">Продолжить →</button></div>
+</section>
+<section class="screen" data-step="2">
+<div class="big-icon">💫</div><p class="eyebrow">от всего сердца</p>
+<h2>Больше счастливых моментов</h2>
+<p>Желаю тебе людей, рядом с которыми легко и весело, смелых мечтаний, приятных сюрпризов, вдохновения и множества причин гордиться собой.</p>
+<div class="cards"><div class="card"><b>🌟</b>Радости</div><div class="card"><b>🌷</b>Тепла</div><div class="card"><b>🦋</b>Вдохновения</div></div>
+<div class="actions"><button class="btn next">И ещё кое-что… →</button></div>
+</section>
+<section class="screen" data-step="3">
+<div class="letter">
+<div class="big-icon">🎂</div><p class="eyebrow">твоё поздравление</p>
+<h2>С днём рождения<span id="nameTitle"></span>!</h2>
+<p>Пусть впереди будет много радостных событий, классных знакомств, исполнения желаний и воспоминаний, к которым захочется возвращаться.</p>
+<p>Желаю, чтобы рядом были люди, с которыми можно смеяться до слёз, говорить обо всём и просто быть собой. Пусть каждый новый день приносит что-то хорошее, а мечты постепенно становятся планами и сбываются.</p>
+<p>Пусть у тебя всегда хватает смелости пробовать новое, сил идти к своим целям и поводов улыбаться даже самым обычным дням 💛</p>
+<div class="ornament">✧ ✦ ✧</div>
+<label class="field">Хочешь добавить имя? (необязательно)
+<input id="nameInput" maxlength="32" placeholder="Например, Аня"></label>
+<div class="actions"><button class="btn" id="magic">Устроить магию ✨</button></div>
+</div>
+</section>
+<section class="screen" data-step="4">
+<div class="big-icon">✨</div><p class="eyebrow">маленький сюрприз завершён</p>
+<h2 id="finalTitle">Пусть желания сбываются!</h2>
+<p id="finalText">Это небольшое поздравление, но пожелания в нём самые искренние. Счастья тебе, хорошего настроения и прекрасного дня! 💛</p>
+<div class="ornament">✦ ✧ ✦</div>
+<div class="actions"><button class="btn" id="again">Посмотреть ещё раз ↻</button></div>
+</section>
+</main>
+<footer class="nav"><button class="btn secondary" id="back" disabled>← Назад</button><div class="nav-note" id="stepLabel">Экран 1 из 5</div><button class="btn secondary" id="skip">Далее →</button></footer>
+</div>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(2+Math.random()*4)+'s';sky.appendChild(s)}
+const screens=[...document.querySelectorAll('.screen')],back=document.getElementById('back'),skip=document.getElementById('skip'),bar=document.getElementById('bar'),label=document.getElementById('stepLabel');let current=0;
+function show(n){current=Math.max(0,Math.min(screens.length-1,n));screens.forEach((s,i)=>s.classList.toggle('active',i===current));back.disabled=current===0;skip.style.visibility=current===screens.length-1?'hidden':'visible';label.textContent=`Экран ${current+1} из ${screens.length}`;bar.style.width=((current+1)/screens.length*100)+'%'}
+document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>show(current+1)));back.addEventListener('click',()=>show(current-1));skip.addEventListener('click',()=>show(current+1));document.getElementById('again').addEventListener('click',()=>show(0));
+const input=document.getElementById('nameInput');function updateName(){const n=input.value.trim();document.getElementById('nameTitle').textContent=n?', '+n:'';document.getElementById('finalTitle').textContent=n?`С днём рождения, ${n}!`:'Пусть желания сбываются!';document.getElementById('finalText').textContent=n?`${n}, это небольшое поздравление, но пожелания в нём самые искренние. Счастья тебе, хорошего настроения и прекрасного дня! 💛`:'Это небольшое поздравление, но пожелания в нём самые искренние. Счастья тебе, хорошего настроения и прекрасного дня! 💛'}input.addEventListener('input',updateName);
+function confetti(){const layer=document.getElementById('effects'),chars=['✦','✧','♥','✿','✨','★'];for(let i=0;i<75;i++){const e=document.createElement('span');e.textContent=chars[Math.floor(Math.random()*chars.length)];e.style.left=Math.random()*100+'%';e.style.color=['#f6d995','#f5cbd5','#c9d9ff','#fff8ea'][Math.floor(Math.random()*4)];e.style.fontSize=(14+Math.random()*20)+'px';e.style.animationDuration=(2+Math.random()*2)+'s';layer.appendChild(e);setTimeout(()=>e.remove(),4300)}}
+document.getElementById('magic').addEventListener('click',()=>{updateName();confetti();show(4)});let touchX=0;document.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>75)show(current+(dx<0?1:-1))},{passive:true});
+</script>
+</body></html>
